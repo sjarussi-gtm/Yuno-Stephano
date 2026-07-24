@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixitNow × Yuno — Director-Level Deal Strategy</title>
+<style>
+  :root{
+    --ink:#14101f; --muted:#615b73; --line:#e9e6f5; --bg:#ffffff;
+    --yuno:#3E4FE0; --yuno-d:#232E8F; --yuno-2:#6A78F0; --yuno-soft:#eef0fc; --yuno-soft2:#E8EAF5;
+    --green:#0e9f6e; --green-soft:#e6f7f0; --amber:#b45309; --amber-soft:#fdf4e6;
+    --red:#c62f3b; --red-soft:#fdecec; --slate:#f7f6fb; --ink2:#2a2440;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--slate);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;font-size:15px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;gap:2px;flex-wrap:wrap;align-items:center;padding-top:9px;padding-bottom:9px}
+  .nav .b{font-weight:800;color:var(--ink);margin-right:10px;font-size:12.5px;letter-spacing:-.01em}
+  .nav a{font-size:12px;color:var(--yuno-d);text-decoration:none;padding:4px 9px;border-radius:7px;white-space:nowrap}
+  .nav a:hover{background:var(--yuno-soft)}
+  @media print{.nav{display:none}}
+  /* HERO */
+  header.hero{background:radial-gradient(1200px 400px at 80% -10%,#6a78f033,transparent),linear-gradient(135deg,#161d6b,#3E4FE0 62%,#5866ea);color:#fff;padding:40px 0 38px}
+  .brandrow{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .wordmark{font-weight:800;font-size:22px;letter-spacing:-.02em;color:#fff;display:flex;align-items:center;gap:8px}
+  .wordmark .dot{width:11px;height:11px;border-radius:50%;background:#E8EAF5;box-shadow:0 0 0 4px #ffffff22;display:inline-block}
+  .brandrow .sep{flex:1;height:1px;background:#ffffff2e}
+  .brandrow .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e4dbff}
+  .ylogo{height:24px;width:auto;display:block}
+  .foot-logo{height:20px;width:auto;color:#8a8398;vertical-align:middle;margin-right:10px}
+  h1{font-size:31px;line-height:1.18;margin:0 0 10px;font-weight:800;letter-spacing:-.015em;max-width:800px}
+  header.hero p.sub{margin:0;font-size:15px;color:#e4dcff;max-width:720px}
+  .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:9px}
+  .meta span{font-size:12px;background:#ffffff1c;padding:6px 12px;border-radius:8px;border:1px solid #ffffff2b}
+  .byline{margin-top:16px;font-size:12.5px;color:#d7ccff}
+  .byline b{color:#fff}
+  /* SECTIONS */
+  section{background:var(--bg);margin:18px auto;border:1px solid var(--line);border-radius:16px;padding:30px 34px;box-shadow:0 1px 3px rgba(30,16,60,.04)}
+  .wrap.sections{padding:0 22px}
+  .eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 4px}
+  .eyebrow .n{font-size:12px;font-weight:800;color:#fff;background:var(--yuno);width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
+  .eyebrow h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--yuno);margin:0;font-weight:800}
+  h3{font-size:22px;margin:6px 0 14px;font-weight:780;letter-spacing:-.015em}
+  h4{font-size:15.5px;margin:20px 0 7px;font-weight:750;color:var(--ink2)}
+  p{margin:0 0 12px}
+  .lead{font-size:15.5px;color:#241d3a}
+  strong{font-weight:700}
+  em.v{font-style:normal;border-bottom:2.5px solid #6A78F0;padding-bottom:1px}
+  /* CALLOUTS */
+  .rec{background:var(--yuno-soft);border:1px solid #ddd0ff;border-left:4px solid var(--yuno);border-radius:11px;padding:15px 18px;margin:16px 0}
+  .rec b{color:var(--yuno-d)}
+  .insight{background:linear-gradient(135deg,#0d1240,#232E8F);color:#fff;border-radius:12px;padding:16px 18px;margin:18px 0}
+  .insight .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#b7c0f7;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+  .insight .k::before{content:"◆";color:#6A78F0}
+  .insight p{margin:0;font-size:15px;color:#f2edff}
+  .insight b{color:#fff}
+  .scar{border-left:3px solid var(--yuno-2);background:#faf8ff;padding:8px 14px;margin:13px 0;font-size:14px;color:#3d3357;font-style:italic}
+  .scar b{font-style:normal;color:var(--yuno-d)}
+  /* TABLES */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--yuno-soft);font-weight:750;font-size:11.5px;letter-spacing:.02em;color:var(--yuno-d)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{border-top:2px solid var(--yuno);border-bottom:none;font-weight:800;background:var(--yuno-soft)}
+  .pill{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:20px;letter-spacing:.03em;text-transform:uppercase}
+  .pill.t1{background:var(--green-soft);color:var(--green)}
+  .pill.risk{background:var(--red-soft);color:var(--red)}
+  .pill.win{background:var(--yuno-soft2);color:var(--yuno-d)}
+  .pill.hi{background:var(--green-soft);color:var(--green)} .pill.med{background:var(--amber-soft);color:var(--amber)} .pill.lo{background:var(--red-soft);color:var(--red)}
+  /* KPIS */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:18px 0}
+  .kpi{background:linear-gradient(160deg,#faf8ff,#f1ecff);border:1px solid #e2d8fb;border-radius:12px;padding:14px}
+  .kpi .v{font-size:23px;font-weight:820;color:var(--yuno-d);letter-spacing:-.02em}
+  .kpi .l{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+  /* STAKEHOLDER */
+  .stake{border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:12px 0;background:#fff}
+  .stake .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+  .stake .nm{font-weight:770;font-size:15px}
+  .stake .vp{background:var(--yuno-soft);border-radius:8px;padding:8px 12px;margin:7px 0;font-size:13.5px}
+  .stake .vp b{color:var(--yuno-d)}
+  .obj{border-left:3px solid var(--yuno);padding:3px 0 3px 16px;margin:15px 0}
+  .obj .q{font-style:italic;color:#4a4363;margin-bottom:6px}
+  .obj .q b{font-style:normal;color:var(--ink)}
+  ul{margin:8px 0 12px;padding-left:20px} li{margin:5px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .card{border:1px solid var(--line);border-radius:11px;padding:14px 16px;background:#fff}
+  .card.k{background:var(--slate)}
+  .tl{position:relative;margin:14px 0 4px;padding-left:20px;border-left:2px solid var(--yuno-soft2)}
+  .tl .wk{position:relative;margin:0 0 14px;padding-left:14px}
+  .tl .wk::before{content:"";position:absolute;left:-27px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--yuno);border:2px solid #fff;box-shadow:0 0 0 2px var(--yuno-soft2)}
+  .tl .wk b{color:var(--yuno-d)}
+  .note{font-size:12px;color:var(--muted)} .flag{color:var(--amber);font-weight:650}
+  .toc{font-size:13px;columns:2;column-gap:26px} .toc a{color:var(--yuno-d);text-decoration:none;line-height:1.9} .toc a:hover{text-decoration:underline}
+  .steps{counter-reset:s;margin:14px 0}
+  .step{position:relative;padding:12px 14px 12px 46px;border:1px solid var(--line);border-radius:11px;margin:9px 0;background:#fff}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:7px;background:var(--yuno);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .step b{color:var(--yuno-d)}
+  .stopper{background:#0d1240;color:#fff;border-radius:12px;padding:14px 18px;margin-top:16px;font-size:14.5px}
+  .stopper .k{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#b7c0f7;font-weight:700;margin-bottom:4px}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 0 40px}
+  @media print{body{background:#fff}section{box-shadow:none;break-inside:avoid;margin:0 0 12px;border-radius:10px}header.hero,.insight,.stopper,.kpi,.rec,th,tr.total td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @media(max-width:680px){.grid2,.kpis{grid-template-columns:1fr}.toc{columns:1}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <span style="color:#fff;display:flex"><svg class="ylogo" viewBox="0 0 1460 400" role="img" aria-label="Yuno" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M188.466 198.795L95.2695 8.48145H1.30371L145.03 303.734L106.116 396.747H198.062L355.064 8.48145H263.816L188.466 198.795Z"/><path d="M616.568 186.747C616.568 186.747 582.753 263.132 521.039 241.397C491.312 230.939 488.378 191.229 487.969 182.096V8.602H393.955V216.216C394.027 228.12 394.58 243.253 397.034 251.976C421.253 337.903 517.864 321.47 534.411 317.373C603.436 300.265 629.026 232.289 629.026 232.289V318.457H710.678V8.57788H616.568V186.747Z"/><path d="M932.351 9.56657C863.326 26.675 837.736 94.6509 837.736 94.6509V8.48221H756.084V318.362H850.194V140.193C850.194 140.193 884.009 63.8075 945.723 85.5425C975.45 96.0003 978.384 135.711 978.793 144.844V318.338H1072.81V110.723C1072.73 98.8196 1072.18 83.687 1069.73 74.9641C1045.51 -10.9636 948.898 5.47019 932.351 9.56657Z"/><path d="M1413.46 51.5664C1398.21 36.217 1380.2 24.3856 1359.97 16.4579C1310.79 -1.15654 1256.63 -1.15654 1207.44 16.4579C1187.1 24.3374 1168.99 36.1688 1153.59 51.6387C1139.23 66.2652 1128.2 83.47 1120.88 102.699C1113.48 122.337 1109.75 142.988 1109.82 164.024C1109.72 185.036 1113.45 205.518 1120.88 225.036C1128.48 244.819 1139.98 262.506 1155.01 277.542C1170.04 292.578 1187.75 304.096 1207.59 311.735C1231.78 320.868 1257.28 325.253 1283.23 324.819H1283.51H1283.8C1309.9 325.398 1335.51 320.916 1359.92 311.687C1380.1 303.783 1398.16 291.807 1413.44 276.169C1427.82 261.422 1438.86 244.193 1446.27 224.964C1453.67 205.494 1457.38 185.012 1457.3 164.121C1457.38 142.988 1453.65 122.337 1446.24 102.675C1438.93 83.4459 1427.89 66.2411 1413.46 51.5423V51.5664ZM1350.88 208.048L1350.64 208.554C1344.6 221.301 1335.13 232.024 1323.22 239.59L1322.84 239.832C1313.87 245.157 1304.08 248.53 1293.71 249.831C1290.51 250.241 1287.29 250.434 1284.09 250.434C1277 250.434 1269.93 249.422 1263.02 247.422C1253.02 244.506 1243.86 239.663 1235.82 233.012C1227.79 226.362 1221.32 218.265 1216.61 208.94L1216.34 208.41C1209.97 194.53 1206.77 179.133 1207.08 163.88C1206.75 148.603 1209.94 133.181 1216.34 119.301C1222.35 106.386 1231.85 95.6146 1243.88 88.0965L1244.14 87.9278C1253.11 82.5543 1262.9 79.1567 1273.29 77.8314C1283.66 76.5061 1294 77.3013 1304.03 80.217C1314.06 83.1327 1323.22 88.0001 1331.26 94.6989C1339.29 101.374 1345.73 109.518 1350.45 118.844L1350.83 119.687C1356.85 133.735 1359.9 148.578 1359.9 163.88C1359.9 179.181 1356.85 194.024 1350.83 208.072L1350.88 208.048Z"/></svg></span>
+      <span class="sep"></span>
+      <span class="tag">Financial Institutions · GTM</span>
+    </div>
+    <h1>Winning FixitNow — displacing Stripe on a $1.4B marketplace</h1>
+    <p class="sub">Qualification, stakeholder strategy, the commercial model, objection handling, and the 90-day plan to win the account.</p>
+    <div class="meta">
+      <span>Opportunity: $4–6M ARR</span><span>Decision: 8 weeks</span><span>Finalists: Yuno vs. Adyen</span><span>Incumbent: Stripe</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav"><div class="wrap"><span class="b">FixitNow × Yuno</span><a href="#summary">Summary</a><a href="#s1">Qualify</a><a href="#s2">Stakeholders</a><a href="#s3">Model</a><a href="#s4">Objections</a><a href="#s5">90-Day Plan</a><a href="#appendix">AI use</a></div></nav>
+
+<div class="wrap sections">
+
+<!-- EXEC SUMMARY -->
+<section id="summary">
+  <div class="eyebrow"><span class="n">★</span><h2>Executive Summary</h2></div>
+  <h3>My recommendation, and the judgment behind it</h3>
+  <p class="lead"><strong>I would pursue FixitNow as a Tier 1 must-win, and I would win it by refusing to compete on the axis Adyen and Stripe want.</strong> Both will fight on price-per-transaction. That is a race Yuno cannot win profitably and does not need to. I would move the decision to <em class="v">total cost of payments + recovered revenue + speed to new markets</em> — the ground a single-PSP setup is not built to follow.</p>
+  <div class="rec"><p style="margin:0"><b>The play, in one line:</b> Clear the CFO's $2M savings gate on hard costs first (<b>I model $4.3M</b>, on her own conservative volume), then win on the <b>~$15.5M of recovered GPV</b> she is not yet pricing — priced through <b>radically transparent, unbundled economics</b> that turn her single biggest complaint (opaque, creeping rates) into my strongest differentiator.</p></div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">$4.3M</div><div class="l">Hard savings/yr — 2.1× the CFO's gate, before a dollar of recovered revenue</div></div>
+    <div class="kpi"><div class="v">$15.5M</div><div class="l">GPV recovered from LatAm approval uplift — hard for a single PSP to match</div></div>
+    <div class="kpi"><div class="v">~$20M</div><div class="l">Total annual value on the conservative case</div></div>
+    <div class="kpi"><div class="v">Day 1</div><div class="l">Southeast Asia live — not a 6-month backlog</div></div>
+  </div>
+  <p>The savings clear Laura's gate; the recovered revenue gives Priya a board-defensible win. The deal to beat first is not Adyen — it is the pull to simply renew Stripe.</p>
+  <div class="toc">
+    <a href="#s1">1 · Deal Qualification & Strategic Assessment</a><br>
+    <a href="#s2">2 · Stakeholder Engagement Strategy</a><br>
+    <a href="#s3">3 · Commercial Proposal & Investment-Grade Model</a><br>
+    <a href="#s4">4 · Objection Handling</a><br>
+    <a href="#s5">5 · 90-Day Deal Plan</a><br>
+    <a href="#appendix">Appendix · AI-Assisted Decision Process</a>
+  </div>
+</section>
+
+<!-- SECTION 1 -->
+<section id="s1">
+  <div class="eyebrow"><span class="n">1</span><h2>Deal Qualification & Strategic Assessment</h2></div>
+  <h3>Is this a good deal? Yes — and I know exactly why.</h3>
+  <p>FixitNow is not a stretch. It is the cleanest expression of Yuno's thesis I have seen in a single account: four payment codebases, LatAm approval rates bleeding money, marketplace payouts across 14 markets, and a Southeast Asia launch that will repeat the Brazil mistake unless someone changes the operating model. <strong>I would qualify this Tier 1 in the first call and staff it accordingly.</strong></p>
+  <p>This is not a technology problem. It is a $1B marketplace still running on a $100M payment architecture built for a single provider.</p>
+
+  <h4>Deal prioritization — decisive</h4>
+  <table>
+    <tr><th>Dimension</th><th>Read</th><th class="num">Score /5</th></tr>
+    <tr><td>Economic value (ARR + expansion to $1.4B + SEA)</td><td>$4–6M now, compounding</td><td class="num">5</td></tr>
+    <tr><td>Winnability (orchestration fit vs. single-PSP)</td><td>Structural fit; Adyen beatable on the right axis</td><td class="num">4</td></tr>
+    <tr><td>Strategic value (Sequoia logo, Stripe displacement, marketplace reference)</td><td>Reference-able to every future marketplace</td><td class="num">5</td></tr>
+    <tr><td>Cost to win (8-week cycle, migration risk)</td><td>Real but managed — see risks</td><td class="num">3</td></tr>
+    <tr class="total"><td>Verdict</td><td><span class="pill t1">Tier 1 — must-win</span></td><td class="num">17/20</td></tr>
+  </table>
+
+  <h4>The top 3 risks I would actually lose sleep over</h4>
+  <table>
+    <tr><th>Risk</th><th>Why it kills the deal</th><th>What I would do about it</th></tr>
+    <tr><td><span class="pill risk">1 · Execution</span> Migration bandwidth</td><td>Marcus is underwater and rebuilding search. A 6-month migration narrative hands the win to inertia.</td><td>I would lead with the <strong>greenfield SEA launch</strong> — zero migration, immediate proof — and keep Stripe live <em>inside</em> Yuno so nothing is ripped out.</td></tr>
+    <tr><td><span class="pill risk">2 · Commercial</span> The CFO's price gate</td><td>Laura kills it on a spreadsheet if Yuno reads as more expensive than Adyen's 2.4%.</td><td>I would <strong>never</strong> quote a blended rate against Adyen's. I reframe to total cost + recovered revenue and put a savings floor in writing.</td></tr>
+    <tr><td><span class="pill risk">3 · Credibility</span> The data is unreliable</td><td>Priya admits the real Brazil rate may be 62–65%. A model on bad baselines is a gift to the competitor.</td><td>I would <strong>refuse to finalize pricing before a 2-week instrumented diagnostic.</strong> I would rather look disciplined than clever.</td></tr>
+  </table>
+
+  <h4>What I don't know yet — and how I'd close it before quoting</h4>
+  <table>
+    <tr><th>Unknown</th><th>How I close it</th></tr>
+    <tr><td>True soft-decline baseline in LatAm</td><td>Read-only log access → 2-week diagnostic separating soft from hard declines by market.</td></tr>
+    <tr><td>Stripe exit terms / early-termination penalty</td><td>Direct ask to Priya + their Legal — it shapes timing and the switching-cost story.</td></tr>
+    <tr><td>Decision mechanics: scoring weights, who signs</td><td>Champion debrief with Priya. I never present to a committee whose scorecard I haven't seen.</td></tr>
+    <tr><td>Cost of a declined booking (churn/LTV)</td><td>Data-team ask — it turns "recovered GPV" into a retention argument the CFO also feels.</td></tr>
+  </table>
+</section>
+
+<!-- SECTION 2 -->
+<section id="s2">
+  <div class="eyebrow"><span class="n">2</span><h2>Stakeholder Engagement Strategy</h2></div>
+  <h3>Four buyers, four different deals — and one org chart that matters</h3>
+  <p>This is four campaigns, not one pitch. But read the org chart before the priorities: <strong>David is a co-founder</strong>, and <strong>Marcus reports to him</strong> — so the technical veto and the "no bandwidth" objection are held by the same power center. Win David and Marcus's bandwidth problem gets solved from above. <strong>Laura (CFO)</strong> controls the money and the kill-switch. <strong>Priya</strong> owns the RFP, but she joined 18 months ago to fix exactly this — she needs a win she can defend to the board, which means her real requirement is not upside, it's <em>a number that can't blow up on her</em>. I sequence to that reality.</p>
+
+  <div class="stake"><div class="top"><span class="nm">Priya Mehta — VP Payments</span><span class="pill win">Champion · drives the decision</span></div>
+    <div class="vp"><b>I lead with:</b> "One integration replaces your four, we recover ~$15M in LatAm approvals, and SEA goes live day one — not after another 6-month backlog."</div>
+    <p style="margin:2px 0"><strong>What she actually needs:</strong> she said her "head is on the block." My interpretation is that she needs credibility more than ambition — cover, not hype. The vendor who quotes a big number she can't defend is the vendor who gets her fired. So I <strong>refuse to quote a gain I can't instrument</strong> — diagnostic first, then a contractual uplift target on a paid Brazil+Mexico pilot. The restraint is the sale: I'm handing her a number she can take to her board without flinching.</p></div>
+
+  <div class="stake"><div class="top"><span class="nm">Laura Gomez — CFO</span><span class="pill win">Economic buyer · price veto</span></div>
+    <div class="vp"><b>I lead with:</b> "Transparent, itemized pricing that cuts $4.3M on your own conservative forecast — the creep from 2.5% to 2.9% ends here, in writing."</div>
+    <p style="margin:2px 0"><strong>She's ex-Goldman.</strong> My read is she doesn't want to be sold — she wants the better model. So I don't argue Adyen's 2.4%; I hand her the frame to dismantle it herself: total cost of payments vs. headline rate, and the recovered revenue a single-PSP model can't book. Give a CFO like Laura the better model and she'll win the internal argument for you. Written floor and a paid pilot so the downside is hers to keep.</p></div>
+
+  <div class="stake"><div class="top"><span class="nm">David Chen — CTO & Co-founder</span><span class="pill win">Technical veto</span></div>
+    <div class="vp"><b>I lead with:</b> "You already run four single points of failure. Yuno makes it one resilient layer with automatic failover — and Stripe stays in it."</div>
+    <p style="margin:2px 0"><strong>He built this platform himself and was burned by a vendor once already.</strong> My read is this is about control as much as latency. I don't sell him; I hand his own staff engineers a sandbox POC against his real traffic and let them try to break it. A co-founder CTO won't take my word for uptime, and shouldn't. Keeping Stripe live inside Yuno also lets him say yes without admitting the thing he built needs replacing — that face-saving is worth more than any slide.</p></div>
+
+  <div class="stake"><div class="top"><span class="nm">Marcus Osei — VP Engineering</span><span class="pill win">Execution blocker</span></div>
+    <div class="vp"><b>I lead with:</b> "After one integration, every new market — including SEA — is a config change, not a project. And payments leave your on-call rotation."</div>
+    <p style="margin:2px 0"><strong>Based on our conversations, Marcus wants orchestration but lacks the capacity to implement it — so "no bandwidth" reads as a request for cover, not a refusal.</strong> Yuno's SE team leads the build; his team reviews. Start greenfield SEA so his search rebuild is never touched. Give him the win without the workload and he stops being Adyen's opening and becomes a second champion inside engineering.</p></div>
+
+</section>
+
+<!-- SECTION 3 -->
+<section id="s3">
+  <div class="eyebrow"><span class="n">3</span><h2>Commercial Proposal & Investment-Grade Model</h2></div>
+  <h3>The number is $20M. The discipline is in the assumptions.</h3>
+  <div class="rec"><p style="margin:0"><b>A deliberate modeling decision:</b> I build the case on the CTO's <b>conservative $1.2B</b>, not the CFO's aggressive $1.4B. I would rather win on a number I can defend under attack than lose on one I can't. The $1.4B is upside I note once and never lean on. If discovery disproves one of these assumptions, I would update the model immediately rather than defend the estimate.</p></div>
+
+  <h4>A · Hard cost savings — clearing the gate 2.1× over</h4>
+  <table>
+    <tr><th>Line item</th><th class="num">Current @$1.2B</th><th class="num">With Yuno</th><th class="num">Saving</th></tr>
+    <tr><td>Processing — blended MDR 2.90% → 2.67% all-in</td><td class="num">$34.8M</td><td class="num">$32.0M</td><td class="num">$2.76M</td></tr>
+    <tr><td>Marketplace payouts — consolidate Stripe Connect (~35%)</td><td class="num">$1.5M</td><td class="num">$1.0M</td><td class="num">$0.51M</td></tr>
+    <tr><td>Chargebacks — smart 3DS + fraud routing (~20%)</td><td class="num">$1.3M</td><td class="num">$1.1M</td><td class="num">$0.27M</td></tr>
+    <tr><td>Engineering — redeploy 2 payment FTEs</td><td class="num">$0.8M</td><td class="num">$0.0M</td><td class="num">$0.80M</td></tr>
+    <tr class="total"><td>Total hard savings</td><td class="num"></td><td class="num"></td><td class="num">$4.34M</td></tr>
+  </table>
+
+  <h4>B · Revenue recovery — where a single-PSP model is less able to compete</h4>
+  <table>
+    <tr><th>Market</th><th class="num">Card GPV</th><th>Uplift</th><th class="num">Recovered GPV</th></tr>
+    <tr><td>Brazil</td><td class="num">$37.5M</td><td>68% → 80%</td><td class="num">+$6.6M</td></tr>
+    <tr><td>Mexico</td><td class="num">$41.2M</td><td>74% → 84%</td><td class="num">+$5.6M</td></tr>
+    <tr><td>Colombia</td><td class="num">$15.0M</td><td>71% → 82%</td><td class="num">+$2.3M</td></tr>
+    <tr><td>Argentina</td><td class="num">$15.0M</td><td>79% → 86%</td><td class="num">+$1.3M</td></tr>
+    <tr class="total"><td>Base year · scaled to $1.2B w/ 80% haircut → <b>~$15.5M/yr</b></td><td class="num"></td><td></td><td class="num">$15.8M</td></tr>
+  </table>
+  <p style="margin:6px 0">FixitNow keeps its <strong>15% commission ≈ $2.3M direct P&L</strong>, plus retention on ~100k+ recovered bookings and the GMV growth underwriting its Series C. <span class="flag">If Priya's 62–65% is right, this number is conservative by design.</span></p>
+
+  <h4>Total annual value</h4>
+  <table>
+    <tr><th>Driver</th><th class="num">Annual value</th><th class="num">Hard P&L</th></tr>
+    <tr><td>Hard cost savings</td><td class="num">$4.3M</td><td class="num">$4.3M</td></tr>
+    <tr><td>Recovered GPV (commission @15%)</td><td class="num">$15.5M GPV</td><td class="num">$2.3M</td></tr>
+    <tr><td>Operational + SEA speed-to-market</td><td class="num">accretive</td><td class="num">incl.</td></tr>
+    <tr class="total"><td>Total value to FixitNow</td><td class="num">~$20M</td><td class="num">~$6.7M</td></tr>
+  </table>
+
+  <h4>Pricing recommendation — I would not hedge this</h4>
+  <div class="rec"><p style="margin:0 0 7px"><b>I recommend transparent, unbundled pricing:</b> a Yuno orchestration fee of <b>12 bps of GPV</b> (10 bps above $1.2B) <b>+ provider costs passed through at cost.</b> No markup on provider fees. I would deliberately avoid matching Adyen's 2.4% blended.</p>
+  <p style="margin:0"><b>Why this is the correct commercial strategy:</b> a blended quote reintroduces the exact opacity that opened this RFP, hands Adyen the framing, and compresses Yuno's margin to nothing. Transparency isn't a concession here — it is the wedge. The CFO has told us, in writing, that she values it above almost anything. I would give her more of it than she asked for.</p></div>
+
+  <h4>Investment-grade assumptions — every one carries its own risk</h4>
+  <table>
+    <tr><th>Assumption</th><th>Source & logic</th><th>Conf.</th><th>If wrong</th><th>How I'd validate</th></tr>
+    <tr><td>Volume $1.2B</td><td>CTO's infra figure; conservative vs CFO's $1.4B</td><td><span class="pill hi">High</span></td><td>Upside only</td><td>Confirm in finance discovery</td></tr>
+    <tr><td>Approval uplift 8–12 pts</td><td>Local acquiring removes the cross-border decline flag — industry-typical range</td><td><span class="pill med">Med</span></td><td>Case weakens ~$1.3M/pt</td><td>2-week diagnostic → SLA on pilot</td></tr>
+    <tr><td>LatAm card share ~75%</td><td>Local methods ~25% of LatAm volume (observed mix)</td><td><span class="pill med">Med</span></td><td>±$1–2M recovered GPV</td><td>Transaction-mix pull</td></tr>
+    <tr><td>Provider blended 2.55%</td><td>Local acquiring + routing vs 2.90% today</td><td><span class="pill med">Med</span></td><td>Erodes savings, gate still cleared</td><td>Cost-file benchmarking</td></tr>
+    <tr><td>80% realization</td><td>Not every soft decline recovers in year one</td><td><span class="pill hi">High</span></td><td>Conservative already</td><td>Cohort tracking post-pilot</td></tr>
+  </table>
+
+  <h4>Fallback strategy</h4>
+  <p>Two ways this can go sideways, and how the deal survives each. <strong>If the diagnostic does not confirm the approval uplift</strong>, the case still stands on cost alone — the $4.3M in hard savings clears the CFO's gate without a dollar of recovered revenue, so we win on economics and treat the uplift as upside. <strong>If FixitNow declines a full pilot</strong>, I would propose a parallel-routing test on a single Brazil corridor — approval measured against live Stripe traffic, no migration, no switching risk — so the recovery thesis is proven on their own data before any commitment.</p>
+</section>
+
+<!-- SECTION 4 -->
+<section id="s4">
+  <div class="eyebrow"><span class="n">4</span><h2>Objection Handling</h2></div>
+  <h3>How I would answer the four hard questions</h3>
+  <div class="obj"><p class="q"><b>David (CTO):</b> "Orchestration adds latency and becomes a single point of failure."</p>
+  <p style="margin:0">You're running four providers through four codebases today — that's four single points of failure and four on-call surfaces. Yuno makes it one resilient layer with automatic failover; if a provider degrades, we reroute in real time. Overhead is single-digit milliseconds, and we keep Stripe live <em>inside</em> Yuno so your rock-solid API stays in the mix and nothing is ripped out. I wouldn't ask you to believe that — I'd ask you to run a sandbox POC against your own traffic first.</p></div>
+  <div class="obj"><p class="q"><b>Laura (CFO):</b> "Adyen quoted 2.4%. Why bet on a younger company?"</p>
+  <p style="margin:0">Adyen's 2.4% isn't apples-to-apples — it's an interchange++ figure anchored in your NA/EU base, it won't hold across LatAm, and it buys a single PSP with zero routing upside. On your own conservative $1.2B, I'll cut $4.3M in itemized, transparent cost and recover ~$15M in GPV that, on the information available, Adyen is far less likely to match — a single PSP can't route to PIX/OXXO specialists the way an orchestration layer can. I'll put the floor in writing and prove it on a paid pilot. The real risk isn't Yuno — it's renewing pricing that already crept from 2.5% to 2.9%.</p></div>
+  <div class="obj"><p class="q"><b>Priya:</b> "Vendors promise 10% approval gains and deliver 2%."</p>
+  <p style="margin:0">You're right, and I won't quote a number I can't instrument. Two-week diagnostic on your real logs to find the true soft-decline baseline — which you already suspect is worse than 68%. Then a contractual uplift target on a Brazil+Mexico pilot, and you only scale if I hit it. Local acquiring typically lifts LatAm approvals 8–15 points because it removes the cross-border decline flag. That's mechanism, not marketing.</p></div>
+  <div class="obj"><p class="q"><b>Marcus:</b> "I don't have six months for a migration."</p>
+  <p style="margin:0">Then we don't do a six-month migration. My SE team leads the build; your team reviews. We start with your greenfield SEA launch — no migration, immediate win — then move existing markets in waves on your calendar, so the search rebuild is never blocked. Every market after the first is a config change, and payments leave your top-3 incident list for good.</p></div>
+</section>
+
+<!-- SECTION 5 -->
+<section id="s5">
+  <div class="eyebrow"><span class="n">5</span><h2>90-Day Deal Plan</h2></div>
+  <h3>Eight weeks, run backwards from the signature</h3>
+  <div class="tl">
+    <div class="wk"><b>Wk 1 — Diagnose & align.</b> Secure log access; start the soft-decline diagnostic. Champion debrief with Priya on scoring and signatories. Confirm Stripe exit terms.</div>
+    <div class="wk"><b>Wk 2 — Prove the baseline.</b> Diagnostic findings + refined ROI to Priya. Technical discovery with David/Marcus: architecture, latency, phased + greenfield-SEA plan.</div>
+    <div class="wk"><b>Wk 3 — CFO business case.</b> Transparent pricing + written savings floor to Laura. SE scopes migration and SEA build.</div>
+    <div class="wk"><b>Wk 4 — De-risk the tech.</b> Sandbox POC against real traffic for David. Marketplace reference call hosted by a Yuno exec sponsor.</div>
+    <div class="wk"><b>Wk 5 — Pilot proposal.</b> Brazil+Mexico production pilot with contractual approval + savings SLAs, full commercial terms.</div>
+    <div class="wk"><b>Wk 6 — Neutralize & navigate.</b> Procurement/legal. Counter Stripe's renewal (opacity + unfulfilled LatAm). Secure Laura's ROI sign-off.</div>
+    <div class="wk"><b>Wk 7 — Committee readout.</b> Final presentation; every objection closed one-on-one beforehand — I never let the committee hear an objection for the first time in the room.</div>
+    <div class="wk"><b>Wk 8 — Close.</b> Signed 2-year orchestration agreement, gated by pilot success, SEA as milestone one.</div>
+  </div>
+  <div class="grid2">
+    <div class="card k"><h4 style="margin-top:0">What I need from Yuno</h4><ul style="margin-bottom:0"><li>Solutions Engineer (diagnostic, POC, migration)</li><li>Exec sponsor (VP/CRO) for CFO + CTO peer cover</li><li>Marketplace reference + case study</li><li>Pricing-desk sign-off for a written floor</li><li>LatAm local-acquiring partner confirmations</li></ul></div>
+    <div class="card k"><h4 style="margin-top:0">Competitive moves</h4><ul style="margin-bottom:0"><li><b>vs Adyen:</b> "single-PSP = concentration risk, no routing upside." Match transparency; win on recovered GPV.</li><li><b>vs Stripe:</b> expose the 2.5%→2.9% creep; keep Stripe inside Yuno so switching cost collapses.</li></ul></div>
+  </div>
+  <div class="grid2" style="margin-top:2px">
+    <div class="card"><h4 style="margin-top:0">Risk mitigation</h4><ul style="margin-bottom:0"><li>Bandwidth → SE-led + greenfield-SEA first</li><li>Data → diagnostic before pricing</li><li>Price → written floor + paid pilot</li><li>CTO trust → POC + Stripe stays in</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">The close ask</h4><p style="margin:0">A <b>signed 2-year orchestration agreement</b> with pilot success gates, SEA as milestone one. <span class="note"><b>Fallback:</b> a <em>paid</em> pilot with pre-negotiated rollout pricing — never an unpaid POC that lets the deal drift past week 8.</span></p></div>
+  </div>
+</section>
+
+<!-- APPENDIX -->
+<section id="appendix">
+  <div class="eyebrow"><span class="n">A</span><h2>Appendix · AI-Assisted Decision Process</h2></div>
+  <h3>How AI was used — and where it wasn't</h3>
+  <p>A factual note on how AI was used to prepare this recommendation. AI accelerated execution; the judgment stayed human.</p>
+  <table>
+    <tr><th>Stage</th><th>What AI accelerated</th><th>What stayed human judgment</th></tr>
+    <tr><td>Research</td><td>Structuring the dossier, cross-checking payments terminology</td><td>Which signals mattered and which were noise</td></tr>
+    <tr><td>Modeling</td><td>Per-market approval-recovery math, sensitivity ranges, tables</td><td>The conservative $1.2B basis and the 80% realization haircut</td></tr>
+    <tr><td>Strategy</td><td>Laying out the option space; stress-testing the logic</td><td>The pricing call, the axis reframe, the buyer sequencing</td></tr>
+    <tr><td>Writing</td><td>First drafts, formatting, tightening</td><td>The argument, the emphasis, and what to cut</td></tr>
+  </table>
+  <p><strong>Three decisions deliberately not delegated, and why:</strong> not matching Adyen's blended rate — a margin decision that sets Yuno's position for the life of the contract; not quoting an approval uplift before the diagnostic — a credibility decision in front of a bank-grade buyer; and building on the CFO's own conservative volume rather than the aggressive forecast — a trust decision that has to survive her scrutiny.</p>
+</section>
+
+</div>
+<footer><svg class="foot-logo" viewBox="0 0 1460 400" role="img" aria-label="Yuno" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M188.466 198.795L95.2695 8.48145H1.30371L145.03 303.734L106.116 396.747H198.062L355.064 8.48145H263.816L188.466 198.795Z"/><path d="M616.568 186.747C616.568 186.747 582.753 263.132 521.039 241.397C491.312 230.939 488.378 191.229 487.969 182.096V8.602H393.955V216.216C394.027 228.12 394.58 243.253 397.034 251.976C421.253 337.903 517.864 321.47 534.411 317.373C603.436 300.265 629.026 232.289 629.026 232.289V318.457H710.678V8.57788H616.568V186.747Z"/><path d="M932.351 9.56657C863.326 26.675 837.736 94.6509 837.736 94.6509V8.48221H756.084V318.362H850.194V140.193C850.194 140.193 884.009 63.8075 945.723 85.5425C975.45 96.0003 978.384 135.711 978.793 144.844V318.338H1072.81V110.723C1072.73 98.8196 1072.18 83.687 1069.73 74.9641C1045.51 -10.9636 948.898 5.47019 932.351 9.56657Z"/><path d="M1413.46 51.5664C1398.21 36.217 1380.2 24.3856 1359.97 16.4579C1310.79 -1.15654 1256.63 -1.15654 1207.44 16.4579C1187.1 24.3374 1168.99 36.1688 1153.59 51.6387C1139.23 66.2652 1128.2 83.47 1120.88 102.699C1113.48 122.337 1109.75 142.988 1109.82 164.024C1109.72 185.036 1113.45 205.518 1120.88 225.036C1128.48 244.819 1139.98 262.506 1155.01 277.542C1170.04 292.578 1187.75 304.096 1207.59 311.735C1231.78 320.868 1257.28 325.253 1283.23 324.819H1283.51H1283.8C1309.9 325.398 1335.51 320.916 1359.92 311.687C1380.1 303.783 1398.16 291.807 1413.44 276.169C1427.82 261.422 1438.86 244.193 1446.27 224.964C1453.67 205.494 1457.38 185.012 1457.3 164.121C1457.38 142.988 1453.65 122.337 1446.24 102.675C1438.93 83.4459 1427.89 66.2411 1413.46 51.5423V51.5664ZM1350.88 208.048L1350.64 208.554C1344.6 221.301 1335.13 232.024 1323.22 239.59L1322.84 239.832C1313.87 245.157 1304.08 248.53 1293.71 249.831C1290.51 250.241 1287.29 250.434 1284.09 250.434C1277 250.434 1269.93 249.422 1263.02 247.422C1253.02 244.506 1243.86 239.663 1235.82 233.012C1227.79 226.362 1221.32 218.265 1216.61 208.94L1216.34 208.41C1209.97 194.53 1206.77 179.133 1207.08 163.88C1206.75 148.603 1209.94 133.181 1216.34 119.301C1222.35 106.386 1231.85 95.6146 1243.88 88.0965L1244.14 87.9278C1253.11 82.5543 1262.9 79.1567 1273.29 77.8314C1283.66 76.5061 1294 77.3013 1304.03 80.217C1314.06 83.1327 1323.22 88.0001 1331.26 94.6989C1339.29 101.374 1345.73 109.518 1350.45 118.844L1350.83 119.687C1356.85 133.735 1359.9 148.578 1359.9 163.88C1359.9 179.181 1356.85 194.024 1350.83 208.072L1350.88 208.048Z"/></svg><br>FixitNow × Yuno · Deal strategy & commercial proposal · Confidential</footer>
+</body>
+</html>
